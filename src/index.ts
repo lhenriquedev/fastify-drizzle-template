@@ -1,5 +1,6 @@
 import { env } from "./config/env";
 import { buildApp } from "./drivers/app";
+import { pool } from "./resources/db/client";
 
 const app = buildApp();
 
@@ -12,6 +13,7 @@ app.log.info(`Documentation running at http://localhost:${env.PORT}/docs`);
 const shutdown = async (signal: string) => {
   app.log.info(`Received ${signal}, shutting down...`);
   await app.close();
+  await pool.end();
   process.exit(0);
 };
 

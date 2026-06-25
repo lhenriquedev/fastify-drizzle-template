@@ -10,6 +10,9 @@ export const registerErrorHandler = (app: FastifyInstance): void => {
       return res.status(error.statusCode).send({ error: error.clientMessage });
     }
     // Zod validation errors carry statusCode 400 from fastify-type-provider-zod
+    // This branch is intentionally restricted to framework-generated 4xx errors
+    // (Fastify/zod validation) whose .message is safe to expose to clients.
+    // Do NOT widen this to arbitrary application errors.
     if (error.statusCode && error.statusCode >= 400 && error.statusCode < 500) {
       return res.status(error.statusCode).send({ error: error.message });
     }
